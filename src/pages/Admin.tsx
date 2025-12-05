@@ -341,79 +341,6 @@ const Admin = () => {
     }
   };
 
-  const fixAllExamStatuses = async () => {
-    if (!confirm('This will set ALL exams to "ready" status and clear ALL incidents. Are you sure?')) return;
-    
-    try {
-      console.log('Starting to update exam statuses...');
-      
-      // First, get all exams that need updating
-      console.log('Fetching exams to update...');
-      const { data: examsToUpdate, error: fetchExamsError } = await supabase
-        .from('exams')
-        .select('id')
-        .or('status.is.null,status.eq.not-ready,status.eq.unavailable,status.eq.not-set,status.neq.ready');
-
-      if (fetchExamsError) throw fetchExamsError;
-
-      // Update each exam individually to avoid any batch update issues
-      if (examsToUpdate && examsToUpdate.length > 0) {
-        console.log(`Updating ${examsToUpdate.length} exams to 'ready' status...`);
-        for (const exam of examsToUpdate) {
-          const { error: updateError } = await supabase
-            .from('exams')
-            .update({ status: 'ready' })
-            .eq('id', exam.id);
-          
-          if (updateError) {
-            console.error(`Error updating exam ${exam.id}:`, updateError);
-            throw updateError;
-          }
-        }
-      } else {
-        console.log('No exams need status updates');
-      }
-
-      // Clear all exam incidents using a direct SQL query through RPC
-      console.log('Clearing all exam incidents...');
-      const { data: clearResult, error: clearError } = await supabase
-        .rpc('delete_all_exam_incidents');
-
-      if (clearError) {
-        console.error('Error clearing incidents:', clearError);
-        throw clearError;
-      }
-      console.log('Clear incidents result:', clearResult);
-
-      // Update the UI state
-      console.log('Updating UI state...');
-      setExamsList(prev => {
-        const updated = prev.map(exam => ({
-          ...exam,
-          status: 'ready',
-          has_incidents: false
-        }));
-        console.log('Updated exams list:', updated);
-        return updated;
-      });
-
-      toast.success('All exams have been set to "ready" status and incidents cleared');
-      console.log('Refreshing exam statuses...');
-      await fetchExamStatuses();
-      
-    } catch (error: unknown) {
-      const errorMessage = error instanceof Error ? error.message : 'An unknown error occurred';
-      const errorStack = error instanceof Error ? error.stack : undefined;
-      
-      console.error('Error in fixAllExamStatuses:', {
-        error,
-        message: errorMessage,
-        stack: errorStack
-      });
-      toast.error(`Failed to update exam statuses: ${errorMessage}`);
-    }
-  };
-
   const fetchExamSettings = async () => {
     setLoadingExamSettings(true);
     try {
@@ -1278,15 +1205,6 @@ const Admin = () => {
                       <Button size="sm" variant="ghost" onClick={fetchExamStatuses}>
                         <RefreshCcw className="h-3.5 w-3.5 mr-1.5" />
                         Refresh
-                      </Button>
-                      <Button 
-                        size="sm" 
-                        variant="destructive"
-                        onClick={fixAllExamStatuses}
-                        title="Set all exams to 'ready' and clear incidents"
-                      >
-                        <AlertTriangle className="h-3.5 w-3.5 mr-1.5" />
-                        Fix All Exams
                       </Button>
                       {examsList.length > 0 && (
                         <Button 
