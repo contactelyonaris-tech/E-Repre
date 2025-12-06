@@ -36,7 +36,7 @@ const Header = () => {
               <img src={logo} alt="Elyon Logo" className="h-8 w-auto" />
             </div>
             <span className="font-display font-bold text-xl text-primary-foreground">
-              ELYON<span className="text-accent">-TEST</span>
+              ELYON<span className="text-accent">-TESTED</span>
             </span>
           </a>
 
@@ -406,12 +406,14 @@ const Footer = () => {
       <div className="container mx-auto px-4">
         <div className="py-12 md:py-16">
           <div>
-            <a href="/" className="flex items-center gap-2 mb-4">
-              <div className="w-10 h-10 rounded-xl bg-accent flex items-center justify-center">
-                <GraduationCap className="w-6 h-6 text-accent-foreground" />
-              </div>
-              <span className="font-display font-bold text-xl">
-                Elyon<span className="text-accent">-Tested</span>
+            <a href="/" className="flex items-center gap-3 mb-4">
+              <img 
+                src={logo} 
+                alt="Elyon-Tested Logo" 
+                className="h-10 w-auto"
+              />
+              <span className="font-display font-bold text-2xl">
+                ELYON<span className="text-accent">-TESTED</span>
               </span>
             </a>
             <p className="text-primary-foreground/70 mb-6 max-w-md">
@@ -429,7 +431,7 @@ const Footer = () => {
               </a>
               <div className="flex items-center gap-2 text-primary-foreground/70">
                 <MapPin className="w-4 h-4" />
-                <span className="text-sm">Addis Abeba, Ethiopia | Virtually via Telegram @MICINOMICAL</span>
+                <span className="text-sm">Addis Ababa, Ethiopia | Virtually via Telegram @ELYONTESTED</span>
               </div>
             </div>
           </div>
@@ -437,7 +439,7 @@ const Footer = () => {
 
         <div className="py-6 border-t border-primary-foreground/10 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-sm text-primary-foreground/60">
-            &copy; {new Date().getFullYear()} Elyon-Tested. All rights reserved.
+            &copy; {new Date().getFullYear()} ELYON-TESTED. All rights reserved.
           </p>
           
           <div className="flex items-center gap-4">
